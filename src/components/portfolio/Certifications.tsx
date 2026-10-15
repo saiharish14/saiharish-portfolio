@@ -171,11 +171,11 @@ function tagClass(tag: string) {
   if (t === "leadership" || t === "national")
     return "bg-amber-400/10 text-amber-300 border-amber-400/30";
   if (t === "achievement") return "bg-emerald-400/10 text-emerald-300 border-emerald-400/30";
-  if (t === "ai" || t === "nlp") return "bg-violet-400/10 text-violet-300 border-violet-400/30";
+  if (t === "ai" || t === "nlp" || t === "artificial intelligence") return "bg-violet-400/10 text-violet-300 border-violet-400/30";
   if (t === "data structures")
     return "bg-cyan-400/10 text-cyan-300 border-cyan-400/30";
-  if (t === "workshop") return "bg-sky-400/10 text-sky-300 border-sky-400/30";
-  if (t === "internship") return "bg-primary/15 text-primary border-primary/30";
+  if (t === "workshop" || t === "ai workshop") return "bg-sky-400/10 text-sky-300 border-sky-400/30";
+  if (t === "internship" || t === "project completion") return "bg-primary/15 text-primary border-primary/30";
   if (t === "full stack development" || t === "web development")
     return "bg-teal-400/10 text-teal-300 border-teal-400/30";
   return "bg-muted text-muted-foreground border-border";
