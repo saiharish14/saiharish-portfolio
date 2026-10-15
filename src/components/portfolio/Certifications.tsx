@@ -25,6 +25,7 @@ import vbyld from "@/assets/certs/vbyld.jpg.asset.json";
 import promptEng from "@/assets/certs/prompt-engineering.png.asset.json";
 import be10x from "@/assets/certs/be10x.jpg.asset.json";
 import decodelabs from "@/assets/certs/decodelabs-internship.jpg.asset.json";
+import aiVision from "@/assets/certs/nxtwave-ai-vision-chatbot.png.asset.json";
 
 type Cert = {
   id: string;
@@ -50,6 +51,17 @@ const certs: Cert[] = [
     tags: ["Internship", "Full Stack Development", "Web Development"],
     category: "internship",
     mostValuable: true,
+  },
+  {
+    id: "nxtwave-ai-vision-chatbot",
+    title: "Build Your Own AI Vision Chatbot",
+    issuer: "NxtWave Academy",
+    description:
+      "Project Completion Certificate awarded after successful project evaluation. Demonstrated practical skills in AI-powered image understanding, conversational AI, API integrations, and application deployment. Issued: October 14, 2026.",
+    year: "2026",
+    image: aiVision.url,
+    tags: ["AI Workshop", "Project Completion", "Artificial Intelligence"],
+    category: "internship",
   },
   {
     id: "ai-sashakt",
