@@ -25,6 +25,7 @@ import vbyld from "@/assets/certs/vbyld.jpg.asset.json";
 import promptEng from "@/assets/certs/prompt-engineering.png.asset.json";
 import be10x from "@/assets/certs/be10x.jpg.asset.json";
 import decodelabs from "@/assets/certs/decodelabs-internship.jpg.asset.json";
+import aiVision from "@/assets/certs/nxtwave-ai-vision-chatbot.png.asset.json";
 
 type Cert = {
   id: string;
@@ -50,6 +51,17 @@ const certs: Cert[] = [
     tags: ["Internship", "Full Stack Development", "Web Development"],
     category: "internship",
     mostValuable: true,
+  },
+  {
+    id: "nxtwave-ai-vision-chatbot",
+    title: "Build Your Own AI Vision Chatbot",
+    issuer: "NxtWave Academy",
+    description:
+      "Project Completion Certificate awarded after successful project evaluation. Demonstrated practical skills in AI-powered image understanding, conversational AI, API integrations, and application deployment. Issued: October 14, 2026.",
+    year: "2026",
+    image: aiVision.url,
+    tags: ["AI Workshop", "Project Completion", "Artificial Intelligence"],
+    category: "internship",
   },
   {
     id: "ai-sashakt",
@@ -159,11 +171,11 @@ function tagClass(tag: string) {
   if (t === "leadership" || t === "national")
     return "bg-amber-400/10 text-amber-300 border-amber-400/30";
   if (t === "achievement") return "bg-emerald-400/10 text-emerald-300 border-emerald-400/30";
-  if (t === "ai" || t === "nlp") return "bg-violet-400/10 text-violet-300 border-violet-400/30";
+  if (t === "ai" || t === "nlp" || t === "artificial intelligence") return "bg-violet-400/10 text-violet-300 border-violet-400/30";
   if (t === "data structures")
     return "bg-cyan-400/10 text-cyan-300 border-cyan-400/30";
-  if (t === "workshop") return "bg-sky-400/10 text-sky-300 border-sky-400/30";
-  if (t === "internship") return "bg-primary/15 text-primary border-primary/30";
+  if (t === "workshop" || t === "ai workshop") return "bg-sky-400/10 text-sky-300 border-sky-400/30";
+  if (t === "internship" || t === "project completion") return "bg-primary/15 text-primary border-primary/30";
   if (t === "full stack development" || t === "web development")
     return "bg-teal-400/10 text-teal-300 border-teal-400/30";
   return "bg-muted text-muted-foreground border-border";
