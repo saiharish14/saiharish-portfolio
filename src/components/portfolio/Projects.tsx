@@ -14,13 +14,18 @@ import {
   CircleDot,
   FolderGit2,
   Brain,
+  Hospital,
+  ShoppingBag,
+  GraduationCap,
 } from "lucide-react";
 import { Section } from "./Section";
 
 type Project = {
   title: string;
+  category?: string;
   bullets: string[];
   stack: string[];
+  badges?: { label: string; tone: "cyan" | "violet" | "sky" | "amber" }[];
   github?: string;
   demo?: string;
   featured?: boolean;
@@ -33,6 +38,45 @@ type Project = {
 };
 
 const projects: Project[] = [
+  {
+    title: "Vunnam Hospital Management Platform",
+    category: "Full Stack Web Development · Healthcare",
+    bullets: [
+      "Developed a full-stack hospital website and staff management platform for Vunnam Hospital, Piduguralla.",
+      "Implemented online appointment booking, QR-based Digital OP Token Slips, patient enquiries, and a secure staff administration dashboard.",
+      "Integrated PostgreSQL database management, role-based access control, doctor and department management, image storage, and REST APIs.",
+    ],
+    stack: ["React.js", "Node.js", "Express.js", "Supabase", "PostgreSQL", "Tailwind CSS", "JWT", "REST API"],
+    badges: [
+      { label: "Client Project", tone: "cyan" },
+      { label: "Full Stack", tone: "violet" },
+    ],
+    github: "https://github.com/saiharish14/vunnam-hospital",
+    demo: "https://vunnam-hospital-pdrl.vercel.app",
+    featured: true,
+    status: "live",
+    repoAvailable: true,
+    icon: Hospital,
+    gradient: "from-cyan-500/30 via-sky-400/10 to-transparent",
+  },
+  {
+    title: "Nexora Collective — E-Commerce Platform",
+    category: "Frontend Development · E-Commerce",
+    bullets: [
+      "Developed a responsive multi-category e-commerce platform with eight product departments and a dedicated demo admin dashboard.",
+      "Implemented voice search, product comparison, wishlist, shopping cart, coupon management, simulated checkout, and order tracking.",
+      "Integrated the DummyJSON REST API, offline catalog fallback, rule-based product recommendations, and browser-local data persistence.",
+    ],
+    stack: ["React.js", "Vite", "React Router", "CSS3", "REST API", "Context API", "LocalStorage", "Web Speech API"],
+    badges: [{ label: "Frontend", tone: "sky" }],
+    github: "https://github.com/saiharish14/nexora-ecommerce",
+    demo: "https://nexora-ecommerce-three.vercel.app/",
+    featured: true,
+    status: "live",
+    repoAvailable: true,
+    icon: ShoppingBag,
+    gradient: "from-fuchsia-500/30 via-purple-400/10 to-transparent",
+  },
   {
     title: "RapidAid AI",
     bullets: [
@@ -50,6 +94,26 @@ const projects: Project[] = [
     underDevelopment: true,
     icon: Brain,
     gradient: "from-violet-500/30 via-cyan-400/10 to-transparent",
+  },
+  {
+    title: "ScholarFlow — Student Productivity Dashboard",
+    category: "Frontend Development · Education",
+    bullets: [
+      "Developed a responsive student productivity dashboard that centralizes academic tasks, study sessions, and upcoming examinations.",
+      "Implemented task management, Pomodoro timer, exam countdowns, weekly productivity charts, and recent activity tracking.",
+      "Built using modular vanilla JavaScript with persistent browser storage, light/dark themes, and JSON backup and restore functionality.",
+    ],
+    stack: ["HTML5", "CSS3", "JavaScript (ES6+)", "LocalStorage", "SVG", "Web Audio API"],
+    badges: [
+      { label: "Frontend", tone: "sky" },
+      { label: "Responsive", tone: "amber" },
+    ],
+    github: "https://github.com/saiharish14/student-work-manager",
+    demo: "https://student-work-manager.netlify.app/",
+    status: "live",
+    repoAvailable: true,
+    icon: GraduationCap,
+    gradient: "from-indigo-500/30 via-sky-400/10 to-transparent",
   },
   {
     title: "Health Diagnosis System",
@@ -125,7 +189,7 @@ const projects: Project[] = [
 ];
 
 const stats = [
-  { value: "6+", label: "Projects Built" },
+  { value: "9", label: "Projects Built" },
   { value: "3+", label: "Domains Explored" },
   { value: "10+", label: "Technologies Used" },
 ];
@@ -162,6 +226,23 @@ function ProjectCard({ p, onStatus }: { p: Project; onStatus: () => void }) {
               <Brain className="h-3 w-3" /> AI Powered
             </span>
           )}
+          {p.badges?.map((badge) => {
+            const toneClass = {
+              cyan: "bg-cyan-500/15 text-cyan-300 border-cyan-400/40",
+              violet: "bg-violet-500/15 text-violet-300 border-violet-400/40",
+              sky: "bg-sky-500/15 text-sky-300 border-sky-400/40",
+              amber: "bg-amber-500/15 text-amber-300 border-amber-400/40",
+            }[badge.tone];
+
+            return (
+              <span
+                key={badge.label}
+                className={`inline-flex items-center rounded-full backdrop-blur hairline px-2 py-0.5 text-[10px] font-medium ${toneClass}`}
+              >
+                {badge.label}
+              </span>
+            );
+          })}
           {p.status === "live" && (
             <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 backdrop-blur hairline border-emerald-400/40 px-2 py-0.5 text-[10px] font-medium text-emerald-300">
               <CircleDot className="h-3 w-3" /> Live
@@ -187,6 +268,11 @@ function ProjectCard({ p, onStatus }: { p: Project; onStatus: () => void }) {
             {p.title}
           </h3>
         </div>
+        {p.category && (
+          <p className="mt-1 text-[10px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
+            {p.category}
+          </p>
+        )}
         {p.repoAvailable && (
           <span className="mt-2 inline-flex w-fit items-center gap-1 rounded-md bg-primary/10 hairline border-primary/30 px-2 py-0.5 text-[10px] font-medium text-primary">
             <FolderGit2 className="h-3 w-3" /> Repository Available
@@ -219,7 +305,7 @@ function ProjectCard({ p, onStatus }: { p: Project; onStatus: () => void }) {
               <a
                 href={p.github}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-md hairline px-3 py-1.5 text-muted-foreground hover:text-foreground hover:bg-surface-elevated transition"
               >
                 <Github className="h-4 w-4" /> GitHub
@@ -229,7 +315,7 @@ function ProjectCard({ p, onStatus }: { p: Project; onStatus: () => void }) {
               <a
                 href={p.demo}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-md bg-primary/10 text-primary hairline border-primary/30 px-3 py-1.5 hover:bg-primary/20 transition"
               >
                 <ExternalLink className="h-4 w-4" /> Live Demo
@@ -254,9 +340,6 @@ function ProjectCard({ p, onStatus }: { p: Project; onStatus: () => void }) {
 export function Projects() {
   const [statusOpen, setStatusOpen] = useState(false);
 
-  const firstRow = projects.slice(0, 3);
-  const secondRow = projects.slice(3);
-
   return (
     <Section
       id="projects"
@@ -278,16 +361,8 @@ export function Projects() {
         ))}
       </div>
 
-      {/* First row: 3 cards on desktop */}
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
-        {firstRow.map((p) => (
-          <ProjectCard key={p.title} p={p} onStatus={() => setStatusOpen(true)} />
-        ))}
-      </div>
-
-      {/* Second row: 3 cards on desktop */}
-      <div className="mt-5 md:mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
-        {secondRow.map((p) => (
+        {projects.map((p) => (
           <ProjectCard key={p.title} p={p} onStatus={() => setStatusOpen(true)} />
         ))}
       </div>
